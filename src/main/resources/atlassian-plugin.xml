@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<atlassian-plugin key="${atlassian.plugin.key}" name="${project.name}" plugins-version="2">
+    <plugin-info>
+        <description>${project.description}</description>
+        <version>${project.version}</version>
+        <vendor name="Zhiyong Lin"/>
+        <param name="atlassian-data-center-compatible">true</param>
+    </plugin-info>
+
+    <resource type="i18n" name="i18n" location="jira-user-directory-report"/>
+
+    <web-resource key="report-resources" name="Jira User Directory Report resources">
+        <dependency>com.atlassian.auiplugin:ajs</dependency>
+        <resource type="download" name="user-directory-report.css" location="/css/user-directory-report.css"/>
+    </web-resource>
+
+    <web-item key="user-directory-report-item"
+              name="Jira User Directory Report"
+              section="admin_users_menu/users_groups_section"
+              weight="80">
+        <label key="jur.menu.label"/>
+        <link linkId="jira-user-directory-report-link">/plugins/servlet/user-directory-report</link>
+        <condition class="com.github.zhiyonglin.jira.userreport.JiraAdministratorCondition"/>
+    </web-item>
+
+    <servlet key="user-directory-report-servlet"
+             name="Jira User Directory Report Servlet"
+             class="com.github.zhiyonglin.jira.userreport.UserDirectoryReportServlet">
+        <description>Lists Jira users with their groups, source directory, status, and application access.</description>
+        <url-pattern>/user-directory-report</url-pattern>
+    </servlet>
+</atlassian-plugin>
